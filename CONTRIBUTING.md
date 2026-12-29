@@ -7,14 +7,13 @@
 Generate a new component from DSL notation:
 
 ```bash
-mechanicsdsl generate my_system.msl --target unity --out Runtime/Components/
-mechanicsdsl generate my_system.msl --target unity_editor --out Editor/
+mechanicsdsl-unity generate my_system.msl --target unity -o Runtime/Components/
 ```
 
 Include:
 - The originating `.msl` specification as a header comment
 - An `AddComponentMenu` attribute for discoverability
-- A custom Inspector Editor script with live state readout
+- A custom Inspector Editor script with live state readout, written by hand
 - Runtime tests in `Tests/Runtime/`
 - Entry in `CHANGELOG.md`
 

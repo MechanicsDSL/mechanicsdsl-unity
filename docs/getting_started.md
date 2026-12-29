@@ -2,15 +2,16 @@
 
 ## Installation
 
-### Via UPM (Unity Package Manager)
+Clone the repository into your project's `Packages/` folder:
 
-1. Open **Window → Package Manager**
-2. Click **+** → **Add package from git URL**
-3. Enter: `https://github.com/MechanicsDSL/mechanicsdsl-unity.git`
+```bash
+cd MyUnityProject/Packages
+git clone https://github.com/MechanicsDSL/mechanicsdsl-unity.git com.mechanicsdsl.unity
+```
 
-### Manual
-
-Clone the repo and copy the `Runtime/`, `Editor/`, and `package.json` into your project's `Packages/` folder.
+Unity finds it there and creates the `.meta` files it needs. **Add package from
+git URL** does not work yet: Unity ignores files without `.meta` files in
+packages installed that way, and this repository does not include them.
 
 ---
 
@@ -48,11 +49,11 @@ All physical parameters are editable in the Inspector during Play Mode:
 
 ## Generating New Components
 
-Install `mechanicsdsl-core` and generate Unity components from DSL:
+Install `mechanicsdsl-unity` and generate Unity components from DSL:
 
 ```bash
-pip install mechanicsdsl-core
-mechanicsdsl generate coupled_oscillators.msl --target unity --out Assets/Physics/
+pip install mechanicsdsl-unity
+mechanicsdsl-unity generate coupled_oscillators --target unity -o Assets/Physics/
 ```
 
 This produces a `CoupledOscillatorsComponent.cs` ready to drop into your project.

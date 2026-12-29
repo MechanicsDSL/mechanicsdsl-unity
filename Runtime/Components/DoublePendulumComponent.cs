@@ -7,14 +7,16 @@ namespace MechanicsDSL.Classical
     ///
     /// DSL specification:
     ///   \system{double_pendulum}
+    ///   \defvar{theta1}{Angle}{rad}
+    ///   \defvar{theta2}{Angle}{rad}
     ///   \parameter{m}{1.0}{kg}
     ///   \parameter{l}{1.0}{m}
+    ///   \parameter{g}{9.81}{m/s^2}
     ///   \lagrangian{
     ///       0.5*m*l^2*(2*\dot{theta1}^2 + \dot{theta2}^2
     ///                  + 2*\dot{theta1}*\dot{theta2}*cos(theta1-theta2))
     ///       + m*g*l*(2*cos(theta1) + cos(theta2))
     ///   }
-    ///   \target{unity}
     ///
     /// Author: MechanicsDSL (github.com/MechanicsDSL)
     /// License: MIT

@@ -3,6 +3,20 @@
 All notable changes to mechanicsdsl-unity are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com).
 
+## [Unreleased]
+
+### Changed
+- New README.
+- Requires `mechanicsdsl-core>=2.2.1`. Earlier versions simulate a coordinate declared as `Length` wrongly while reporting success.
+- The DOI is now the one that always resolves to the latest version.
+
+### Fixed
+- `Runtime/Utilites` renamed to `Runtime/Utilities`.
+- `package.json` gave version 0.1.0.
+- Installation instructions: installing from a git URL does not work without `.meta` files, so the documentation now gives a method that does.
+- The documentation named a command and a `unity_editor` target that do not exist.
+- DSL examples in the documentation and source comments now compile as written.
+
 ## [0.2.0] - 2026-11-14
 
 ### Added
@@ -25,7 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 - Dependabot (pip and GitHub Actions), issue and PR templates, pre-commit config, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
 - Single-source version (`_version.py`, read by hatch); requires `mechanicsdsl-core>=2.1.4`.
 
-## [Unreleased]
+## Before 0.2.0
 
 ### Added
 - `PendulumComponent` — simple pendulum MonoBehaviour with RK4, Noether monitor, Gizmos

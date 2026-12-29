@@ -10,11 +10,11 @@ Create a `.msl` file describing your physical system:
 
 ```
 \system{spring_mass}
+\defvar{x}{Position}{m}
 \parameter{m}{1.0}{kg}
 \parameter{k}{10.0}{N/m}
 \lagrangian{0.5*m*\dot{x}^2 - 0.5*k*x^2}
-\initial{x: 0.5, x_dot: 0.0}
-\target{unity}
+\initial{x=0.5, x_dot=0.0}
 ```
 
 ---
@@ -22,39 +22,27 @@ Create a `.msl` file describing your physical system:
 ## Step 2: Generate the Component
 
 ```bash
-pip install mechanicsdsl-core
-
-mechanicsdsl generate spring_mass.msl --target unity \
-    --out Assets/MechanicsDSL/Runtime/Components/
+pip install mechanicsdsl-unity
+mechanicsdsl-unity generate spring_mass.msl --target unity -o Assets/Generated/
 ```
 
-This produces `SpringMassComponent.cs` with:
-- MechanicsDSL-generated EOM: $\ddot{x} = -(k/m)x$
-- MechanicsDSL-generated Hamiltonian: $H = p^2/(2m) + kx^2/2$
-- RK4 integrator
-- Noether energy monitor
-- Inspector-exposed parameters
-- Scene-view Gizmos
+This writes `SpringMassComponent.cs`, a `MonoBehaviour` with:
+- the derived equation of motion, $\ddot{x} = -(k/m)x$
+- an RK4 integrator with sub-steps and pause
+- live `energy` and `energyDrift` values
+- parameters and starting values in the Inspector
+- `GetState`, `SetState` and an `OnStateUpdate` event
+
+Use `--target unreal`, `godot` or `csharp` for the other engines.
 
 ---
 
 ## Step 3: Add to Scene
 
 1. Create a GameObject
-2. Add Component → **MechanicsDSL → [Your System Name]**
+2. Add Component → **MechanicsDSL → Generated → SpringMass**
 3. Set parameters in Inspector
-4. Optionally attach a Transform to visualise the moving part
-
----
-
-## Step 4: Generate Editor Inspector (optional)
-
-```bash
-mechanicsdsl generate spring_mass.msl --target unity_editor \
-    --out Assets/MechanicsDSL/Editor/
-```
-
-Produces `SpringMassComponentEditor.cs` with live state readout.
+4. Use `OnStateUpdate` or `GetState` to move your own objects
 
 ---
 

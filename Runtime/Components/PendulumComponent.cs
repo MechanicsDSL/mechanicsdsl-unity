@@ -8,10 +8,11 @@ namespace MechanicsDSL.Classical
     ///
     /// DSL specification:
     ///   \system{pendulum}
+    ///   \defvar{theta}{Angle}{rad}
     ///   \parameter{m}{1.0}{kg}
     ///   \parameter{l}{0.25}{m}
+    ///   \parameter{g}{9.81}{m/s^2}
     ///   \lagrangian{0.5*m*l^2*\dot{theta}^2 - m*g*l*(1-cos(theta))}
-    ///   \target{unity}
     ///
     /// Attach to any GameObject. The component integrates the Lagrangian
     /// equations of motion each FixedUpdate, bypassing PhysX entirely.

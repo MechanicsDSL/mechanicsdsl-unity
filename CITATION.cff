@@ -11,7 +11,7 @@ authors:
   - family-names: Parsons
     given-names: Noah
     orcid: "https://orcid.org/0009-0000-7224-6040"
-    affiliation: "American Forge Institute & Eastern Wyoming College"
+    affiliation: "Independent Researcher"
 repository-code: "https://github.com/MechanicsDSL/mechanicsdsl-unity"
 version: "0.2.0"
 license: MIT
@@ -25,7 +25,7 @@ keywords:
 references:
   - type: software
     title: "MechanicsDSL"
-    doi: "10.5281/zenodo.17771040"
+    doi: "10.5281/zenodo.17771023"
     authors:
       - family-names: Parsons
         given-names: Noah
